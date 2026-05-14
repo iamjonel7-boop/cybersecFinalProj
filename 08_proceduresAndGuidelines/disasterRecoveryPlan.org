@@ -1,0 +1,26 @@
+* Disaster Recovery Plan: Power Instability and Continuity
+Given that Naga City’s regional power grid instability is the primary risk to the Asian Institute of Technology’s (AIT) digital operations, this Disaster Recovery Plan (DRP) establishes a formal framework for maintaining the availability of mission-critical systems. This plan ensures that "Scientia" (Knowledge) and institutional progress are not compromised by environmental constraints.
+
+** Recovery Objectives
+AIT defines its recovery metrics based on the sensitivity of Student Information (SIS) and Financial (FAS) records.
+
+| Objective | Target Metric | Definition |
+|-----------+---------------+------------|
+| Recovery Time Objective | 4 Hours | |
+| Recovery Point Objective | 15 Minutes | |
+
+** Phased Power Restoration and Response Procedure
+In the event of a power interruption, the following automated and manual sequences shall be executed to protect server hardware and database integrity.
+
+1. Immediate Power Transition (UPS Activation): Upon loss of grid power, Type U Uninterruptible Power Supplies (UPS) shall immediately assume the electrical load of the core server cluster and networking equipment. The UPS systems are sized to provide a minimum 20-minute runtime, allowing for a stabilized transition.
+2. Backup Generation (30-Second Trigger): The campus industrial generator, equipped with an Automatic Transfer Switch (ATS), must auto-start and achieve full-rated output within 30 seconds of grid failure.
+3. System Stabilization (5-Minute Window): Once the generator load is stabilized, the Network Administrator shall verify that the core core switches and virtualized server environments are receiving "clean power." Systems must be confirmed as fully online and accessible within 5 minutes of the generator trigger.
+4. Extended Outage Monitoring: The IT Unit shall monitor fuel consumption and generator heat levels. If a regional blackout is projected to exceed eight (8) hours, the IT Director shall authorize a formal failover to the AIT Cloud Disaster Recovery site to ensure continued access to the Learning Management System (LMS) for remote students.
+5. Post-Restoration Integrity Check: Once stable grid power returns and systems are transitioned back from backup power, the Security Analyst must perform a comprehensive database integrity check on the SIS and FAS. This check ensures that no data corruption occurred during the "hard transition" phases.
+6. Incident Logging and Reporting: All power-related recovery actions shall be recorded in the Institutional Incident Log, detailing the duration of the outage, any hardware anomalies observed, and verification that the 15-minute RPO was maintained.
+   
+** Responsibility and Maintenance
+
+- Network Administrator: Responsible for monthly generator load tests and bi-annual UPS battery health assessments.
+- IT Director: Holds the authority to trigger cloud failover and must notify the VP-A&F of any significant hardware damage or fuel replenishment needs.
+

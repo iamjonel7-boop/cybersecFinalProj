@@ -1,0 +1,33 @@
+# Emacs backup files
+*~
+\#*#
+.*.swp
+.\#*
+
+# Build artifacts
+build/
+main.tex
+main.org~
+cybersecfinalproj
+
+# macOS Finder metadata
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
+*.aux
+*.out
+*.toc
+
+# Backup copies 
+*.bak
+*.backup
+
+# Compiled LaTeX files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz

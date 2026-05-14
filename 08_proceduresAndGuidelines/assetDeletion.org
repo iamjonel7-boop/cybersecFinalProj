@@ -1,0 +1,19 @@
+* Asset Deletion and Data Sanitization Procedure
+To ensure the "Scientia" (Knowledge) of the Asian Institute of Technology (AIT) is protected throughout its entire lifecycle, the following procedure governs the decommissioning and disposal of all digital and physical storage assets. This procedure mitigates the risk of unauthorized data disclosure from discarded hardware containing sensitive Student Information (SIS) or Financial (FAS) records.
+
+** Step-by-Step Decommissioning Process
+
+1. Identification and Custody Transfer: Department heads shall identify surplus or obsolete IT assets (laptops, servers, external drives) and submit a "Disposal Request" to the IT Unit. All devices must be physically delivered to the IT department for secure assessment.
+2. Inventory and Data Review: The Security Analyst shall inventory the hardware by Serial Number and determine the classification of the data contained therein (e.g., PII, Financial, or Public).
+3. Logical Data Sanitization: Before any asset leaves AIT control for repurposing or recycling, the following technical standards must be applied to ensure data is non-recoverable:
+   - Spinning Hard Disk Drives (HDDs): Technicians shall utilize a multi-pass wipe adhering to the DoD 5220.22-M overwrite standard to ensure all sectors are completely sanitized.
+   - Solid State Drives (SSDs): Due to the architecture of flash memory, SSDs shall undergo a Cryptographic Erase (CE), which sanitizes the drive’s internal encryption keys, rendering all stored data instantly unreadable.
+4. Physical Destruction for Inoperable Media: Any drive that is physically damaged or fails the logical sanitization process must be scheduled for industrial HDD shredding. This ensures the media is reduced to fragments small enough to prevent forensic reconstruction.
+5. Verification and Certification: Upon completion of the sanitization or destruction, the Network Administrator shall generate a formal Certificate of Destruction. This document must include the asset ID, serial number, sanitization method used, and the signature of the performing technician.
+6. Record Retention and Audit: To support quarterly security audits and maintain compliance with institutional governance standards, all Certificates of Destruction must be retained in a secure digital archive for a minimum of three (3) years.
+
+** Responsible Parties
+
+- IT Unit: Responsible for performing technical sanitization and maintaining the shredding schedule.
+- Department Managers: Responsible for ensuring no "Shadow IT" or unrecorded assets are disposed of through unauthorized channels.
+- Security Analyst: Responsible for verifying that the deletion method matches the data classification and archiving the destruction certificates.

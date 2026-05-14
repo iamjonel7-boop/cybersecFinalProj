@@ -1,0 +1,46 @@
+Below is the client profile for your final project. Kindly review the document thoroughly and follow the guidelines provided.  
+
+Once you have read the file, please comment on this post with the names of your group members (either your Policy Making Activity group or a group of 4–5 members).
+
+This final project serves as the culmination of all topics discussed throughout the semester. Students will synthesize concepts from information assurance, cybersecurity principles, risk management, IT policy development, and secure system design by creating a comprehensive security documentation for a chosen organization.
+
+Each group will produce a professionally written IT Development Plan with Embedded Security, modeled after real-world enterprise security documentation.
+
+Objectives:
+By the end of this project, students should be able to:
+Develop a detailed IT infrastructure plan that integrates both development and security considerations.
+Conduct a risk assessment and propose control measures.
+Formulate IT security policies, procedures, and guidelines aligned with industry best practices.
+Apply embedded security principles in organizational processes.
+Present a clear, structured, and technically sound documentation following professional standards.
+Expected Deliverables:
+
+Each group must submit a comprehensive security documentation that includes, but is not limited to, the following sections:
+
+(1)  Project Context and Purpose
+(2)  Scope and Executive Summary
+(3)  Company Overview
+(4)  Risk Assessment and Analysis
+Risk Log
+Risk Analysis
+Short Synthesis Report
+(5)  Departmental and Organizational Structure
+(6)  Network Plan and Security Topology
+(7)  General Security Policies
+Access Control
+Internet Use
+Physical and IT Security
+Password and Email Standards
+(8)  Procedures and Guidelines
+Onboarding and Offboarding
+Asset Deletion
+Disaster Recovery Plan
+Risk Awareness Training
+(9)  Budget Plan (hardware, software, and training)
+(10)  References and Appendix
+
+Submission Requirements:
+File Format: PDF (Professional Layout; use Helvetica or Arial font)
+File Name: FinalProject_GroupX_InfoSec.pdf
+Submission Platform: Google Classroom
+Deadline: [Instructor to fill date]

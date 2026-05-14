@@ -1,0 +1,66 @@
+.
+├── 01_projectContext.org
+├── 01_projectContext.org~
+├── 02_scopeAndExecutiveSummary.org
+├── 02_scopeAndExecutiveSummary.org~
+├── 03_companyOverview.org
+├── 03_companyOverview.org~
+├── 04_riskAssessmentAndAnalysis
+│   ├── riskAnalysis.org
+│   ├── riskAnalysis.org~
+│   ├── riskLog.org
+│   ├── riskLog.org~
+│   └── synthesisReport.org
+├── 05_departmentalStructure.org
+├── 05_departmentalStructure.org~
+├── 06_networkPlanAndTopology
+│   ├── topologyDescription.org
+│   └── topologyDescription.org~
+├── 07_generalSecurityPolicies
+│   ├── accessControlPolicy.org
+│   ├── accessControlPolicy.org~
+│   ├── internetUsePolicy.org
+│   ├── internetUsePolicy.org~
+│   ├── passwordAndEmailStandards.org
+│   ├── passwordAndEmailStandards.org~
+│   └── physicalAndITSecurityPolicy.org
+├── 08_proceduresAndGuidelines
+│   ├── assetDeletion.org
+│   ├── assetDeletion.org~
+│   ├── disasterRecoveryPlan.org
+│   ├── disasterRecoveryPlan.org~
+│   ├── onboardingOffboarding.org
+│   ├── onboardingOffboarding.org~
+│   ├── riskAwarenessTraining.org
+│   └── riskAwarenessTraining.org~
+├── 09_budgetPlan.org
+├── 10_referencesAndAppendix.org
+├── Makefile
+├── Makefile~
+├── assets
+│   ├── currentOrgFramework.png
+│   ├── proposedOrgFramework.png
+│   └── securityTopology.png
+├── build
+├── currentOrgFramework.png
+├── cybersecfinalproj
+├── guidelines
+│   ├── IT Development Plan.pdf
+│   ├── ITMC312 - Final Project Fictional Client Scenario.pdf
+│   ├── InfoSec Project Plan - Draft.pdf
+│   ├── Information Access Policy - Information Assurance and Security.pdf
+│   ├── Redacting of Document - Information Assurance and Security.pdf
+│   └── instruction.txt
+├── main.org
+├── main.org~
+├── main.tex
+├── pdf
+│   └── FinalProject_BordadoGanalon_InfoSec.pdf
+├── references
+│   └── itmc312.bib
+├── securityPolicies
+│   └── accessControlPolicy.org
+├── templates
+└── tree.txt
+
+12 directories, 52 files

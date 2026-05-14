@@ -1,0 +1,32 @@
+* Scope of the Plan
+The IT Development Plan with Embedded Security for the Asian Institute of Technology (AIT) constitutes a comprehensive strategic framework designed to guide the university’s digital transformation over its first five years of operation. The scope encompasses all information technology resources, including hardware, software, and networking specifics, required to support a phased enrollment of approximately 3,000 students and a combined faculty and staff count of 200.
+
+The plan specifically addressess the implementation and securing of the following mission-critical systems:
+- Student Information System (SIS)
+- Learning Management System (LMS)
+- Human Resource Information System (HRIS)
+- Financial Accounting System (FAS)
+
+This plan applies to all university stakeholders, including students, faculty, administrative staff, and third-party vendors. It provides governing standards for physical and digital assets, access control, and the university's decentralised academic environment.
+* Executive Summary
+AIT seeks to rapidly establish itself as a modern, technology-focused institution in the Bicol region. To achieve this goal while maintaining academic rigor and institutional progress, this plan embeds security as a core component of the university’s foundational infrastructure. The strategy is built upon three high-priority pillars designed to mitigate Naga City’s specific environmental and operational risks:
+1. *Environmental Resiliency (Disaster Recovery)*: To counter frequent regional blackouts, the plan prioritizes high-availability hardware clustering and redundant power infrastructure, including Uninterruptible Power Supplies (UPS) and industrial generators.
+2. *Operational Integrity (Data Protection)*: Recognizing the sensitive nature of Student Information and Financial records, the plan implements a NIST-aligned framework featuring strong Access Control, mandatory Multi-Factor Authentication (MFA), and granular Network Segmentation.
+3. *Secure User Ecosystem (BYOD Security):* Given the university's reliance on personal laptops and smartphones, the plan establishes a Zero Trust Architecture and endpoint security standards to protect the core network from unsecured user-owned devices.
+
+* Budgetary Allocation
+The following table outlines the projected financial requirements for the implementation and maintenance of the IT and security infrastructure over the initial period.
+
+| Expenditure Type | Budget Range (Php) | Key Components |
+|------------------+--------------+----------------|
+| Capital Expenditure | 15,000,000.00 - 25,000,000.00 | Servers, high-availability hardware, generators, UPS, and core network equipment |
+| Annural Operating Expenditure | 3,000,000.00 - 5,000,000.00 | Personnel salaries, software licenses, security audits, and infrastructure maintenance |
+
+* High-Level Implementation Timeline
+The development journey follows a phased approach to align with enrollment growth and institutional maturity.
+
+| Phase | Timeline | Primary Objectives |
+|-------+----------+--------------------|
+| Phase I: Foundation | Year 0-1 | Deployment of core network topology, power redundancy, and initial critical systems (SIS, LMS) |
+| Phase II: Layering | Year 1-2 | Implementation of MFA, BYOD onboarding protocols, and initial risk awareness traning for first-year cohorts. |
+| Phase III: Optimization | Year 3-5 | Scaling infrastructure for 3,000 students, advanced network segmentation, and full disaster recovery testing. |

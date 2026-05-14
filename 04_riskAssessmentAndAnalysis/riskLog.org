@@ -1,0 +1,18 @@
+* Institutional Risk Register
+The following register identifies the primary environmental, operational, and user-related risks facing the Asian Institute of Technology (AIT). This log serves as a foundational component of the university’s embedded security strategy, aligning with the Board’s requirement for modern, resilient infrastructure.
+
+*** TODO fix the table
+
+| Risk ID | Description | Likelihood | Impact | Priority | Mitigation Strategy |
+|---------+-------------+------------+--------+----------+---------------------|
+| ENV-01 | Regional Power Grid Instability: Frequent unpredictable blackouts in Naga City Impacting server uptime and academic continuity | High | High | Critical | Implementation of high-availability hardware clustering and redundant power systems, including industrial generators and Type U (UPS) power restoration. |
+| OPS-01 | Unauthorized Data Disclosure: Data breach involving sensitive student (SIS), financial (FAS), or faculty (HRIS) Personally Identifiable Information (PII). | Moderate | High | High | Deployment of NIST-aligned access controls, mandatory Multi-Factor Authentication (MFA) for all critical systems, and strict network segmentation. |
+| USR-01 | Insecure BYOD Ecosystem: Malware propagation or lateral movement via unsecured student/faculty-owned devices connected to the network. | High | Moderate | High | Implementation of Zero Trust Architecture, secure Wi-Fi segmentation (Guest vs. Secure), and mandatory endpoint security standards for device onboarding. |
+| GOV-01 | Governance and Reporting Friction: IT reporting line to the VP-A&F potentially prioritizing financial constraints over mission-critical academic security needs. | Moderate | Moderate | Medium | Establishment of a cross-functional cybersecurity committee that includes the President and academic heads to ensure balanced, risk-informed decision-making. |
+| VND-01 | Third-Party/SaaS Service Failure: Disruption of outsourced cloud services (e.g., Canvas/Moodle LMS or cloud email) impacting instructiona. | Moderate | High | High | Implementation of Third-Party Security Risk Management (TPSRM) protocols, utilizing HECVAT for vendor vetting and enforcing strict Service Level Agreements (SLAs) for uptime. |
+| R-005 | Silent data corruption (bit rot) affecting student records, grades, financial data | Low | Critical | ZFS with checksum verification + regular scrub operations |
+
+* Risk Assesment Methodology
+AIT utilizes a qualitative scoring matrix where Priority is determined by the intersection of likelihood and institutional impact.
+- Likelihood: Based on the regional environment of Naga City and historical data from peer higher education institutions.
+- Impact: Measured by the potential for financial loss, reputational damage, or cessation of academic programs.

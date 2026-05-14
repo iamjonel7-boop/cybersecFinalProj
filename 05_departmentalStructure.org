@@ -1,0 +1,57 @@
+* Current Organizational Framework
+The Asian Institute of Technology (AIT) currently utilizes a lean administrative model where the IT unit is positioned under the Vice President for Administration and Finance (VP-A&F). While this facilitates direct oversight of the PHP 15M–25M CAPEX budget, it creates a significant operational misalignment for an institution striving to be a modern technology leader.
+
+#+begin_src plantuml :file assets/currentOrgFramework.png :exports results
+@startuml
+skinparam Monochrome true
+node "Board of Trustees" as BoT
+node "President" as Pres
+node "VP for Administration and Finance" as VPAF
+node "IT Unit" as IT
+
+BoT -> Pres
+Pres -> VPAF
+VPAF -> IT
+@enduml
+#+end_src
+
+#+RESULTS:
+[[file:assets/currentOrgFramework.png]]
+
+* Identified Structural Friction
+* Recommended Governance Optimization
+To ensure that "Scientia" (Knowledge) and "Progressus" (Progress) are protected, AIT must elevate the IT unit to report directly to the President or establish a dotted-line relationship with the Academic VP. This ensures that security decisions are risk-informed rather than purely budget-driven.
+
+Recommended Roles and Responsibilies: To support the phased 5-year growth plan, the following key roles are essential:
+
+- IT Director: Provides strategic leadership and aligns technology initiatives with the Board’s vision. This role acts as the primary liaison between the administration and technical staff to ensure security is embedded in all university workflows.
+- Network Administrator: Responsible for implementing the hierarchical network topology, managing core server uptime during Naga City's frequent power interruptions, and maintaining granular network segmentation.
+- Security Analyst: Dedicated to continuous risk assessment, NIST-aligned control implementation (such as MFA), and monitoring system logs for signs of data breaches or unauthorized PII disclosure.
+- Help Desk / User Support: Provides essential front-line support for the 3,000-student cohort, particularly in managing the security standards and onboarding protocols for the unmanaged BYOD ecosystem.
+
+#+begin_src plantuml :file assets/proposedOrgFramework.png :exports results
+@startuml
+skinparam Monochrome true
+node "Board of Trustees" as BoT
+node "President" as Pres
+node "Academic VP" as VPA
+node "VP for Admin & Finance" as VPAF
+node "IT Director" as ITD
+node "Security Analyst" as SA
+node "Network Admin" as NA
+node "Help Desk" as HD
+
+BoT -> Pres
+Pres -> ITD
+ITD -down-> SA
+ITD -down-> NA
+ITD -down-> HD
+ITD .right.> VPA : Strategic Alignment
+ITD .left.> VPAF : Budgetary Coordination
+@enduml
+#+end_src
+
+#+RESULTS:
+[[file:assets/proposedOrgFramework.png]]
+
+This optimized structure ensures that the IT department possesses the necessary authority and diverse expertise to protect AIT’s reputation and digital assets as it scales.

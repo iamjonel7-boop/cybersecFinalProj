@@ -1,0 +1,21 @@
+* Lifecycle Management Procedures
+To maintain the integrity of the Asian Institute of Technology’s (AIT) digital environment, the following procedures govern the commencement and termination of all user identities. These procedures ensure that security is embedded into the administrative workflows of the university from the point of hire to the point of separation.
+
+* Onboarding Procedure (Provisioning)
+The onboarding process is designed to ensure that every new faculty or staff member is equipped with the necessary access while receiving mandatory security indoctrination before interacting with sensitive Student Information System (SIS) or Financial Accounting System (FAS) data.
+
+1. Administrative Notification: The Human Resources (HR) Department shall submit a formal "New Hire Notification" to the IT Unit via the service desk ticketing system immediately upon a signed employment contract.
+2. Account Provisioning: Within 24 hours of notification, the Network Administrator shall create the institutional email and system accounts (SIS, LMS, FAS) patterned after the user’s assigned Role-Based Access Control (RBAC) profile.
+3. Mandatory MFA Enrollment: The Security Analyst shall coordinate with the new hire to enroll their primary device in the university’s Multi-Factor Authentication (MFA) system. Access to the core network and cloud-based services is strictly prohibited until MFA is active.
+4. Initial Risk Awareness Training: The new hire must complete the "AIT Security Fundamentals" training module, covering phishing, PII protection, and the Acceptable Use Policy. This must be completed before the issuance of production credentials.
+5. Final Access Authorization: Upon verification of training completion and MFA enrollment, the IT Director shall provide final approval to release active credentials to the user.
+
+* Offboarding Procedure (De-provisioning)
+AIT enforces an aggressive offboarding protocol to eliminate "shadow access" and mitigate the risk of lateral movement by unauthorized actors or disgruntled former personnel.
+
+1. Separation Notification: HR must notify the IT Unit of an employee's resignation, termination, or transfer no later than the morning of the individual's final day of service.
+2. Immediate Account Disabling: Within 2 hours of the separation time, the Network Administrator shall disable all logical access, including the BUL network account, VPN, and system-specific logins.
+3. Business Continuity (Email Forwarding): For a period of 30 days, the IT Unit may configure email forwarding from the departed user's account to their immediate supervisor or department head to ensure the continuity of academic and administrative operations.
+4. Physical Asset Retrieval: The Help Desk personnel shall retrieve all university-owned hardware, including laptops, tablets, and RFID identity badges. Any personally owned (BYOD) devices must be audited to ensure that AIT-licensed software and sensitive files have been securely deleted.
+5. Revocation Confirmation: The Security Analyst shall perform a final audit of all active directories and system logs to confirm that all permissions have been successfully revoked. A final "Access Revocation Report" is then archived for quarterly compliance reviews.
+

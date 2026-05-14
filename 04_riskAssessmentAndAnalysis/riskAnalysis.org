@@ -1,0 +1,10 @@
+* Critical Vulnerability Assessment
+The following assessment highlights structural weaknesses and logical fallacies in the proposed mitigations.
+** ENV-01: Regional Power Grid Instability
+-
+** OPS-01: Unauthorized Data Disclosure
+** USR-01: Insecure BYOD Ecosystem
+** GOV-01: Governance and Reporting Friction
+** VND-01: Thid-Party/SaaS Service Failure
+** R-005: Filesystem Corruption
+Traditional filesystems (ext4, NTFS) cannot detect silent data corruption caused by hardware bit rot, faulty RAM, or controller bugs. For AIT's SIS and FAS, undetected corruption of grade records or financial transactions would be catastrophic. ZFS provides end-to-end checksumming that detects and automatically repairs corruption when used with mirrored or RAID-Z configurations.

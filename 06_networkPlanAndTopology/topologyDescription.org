@@ -1,0 +1,122 @@
+* Architectural Framework
+
+AIT will implement a hierarchical, three-tier network architecture composed of Core, Distribution, and Access layers to ensure scalability, performance, and fault tolerance. This modular design allows the university to scale its infrastructure as the student population grows to the 3,000-target capacity while providing centralized points for security enforcement.
+
+* Boundary Defense and DMZ Placement
+
+To protect the institutional network from external threats, a high-performance Next-Generation Firewall (NGFW) will be deployed at the primary internet gateway.
+
+- **Demilitarized Zone (DMZ):** Public-facing services, specifically the Learning Management System (LMS) and the university web server, will be isolated within a DMZ. This ensures that if a public service is compromised, the attacker is partitioned from the sensitive internal systems.
+- **Access Control:** The gateway will utilize packet filtering and deep packet inspection (DPI) to monitor all ingress and egress traffic.
+
+* Logical Network Segmentation
+
+AIT will utilize Virtual LANs (VLANs) to enforce granular network segmentation and prevent lateral movement of threats.
+
+| Segment Name | Target Systems/Users | Security Level |
+|--------------+----------------------+----------------|
+| Secure VLAN | Student Information System (SIS), HRIS, and Financial Accounting System (FAS) | Maximum: Restricted access via Multi-Factor Authentication (MFA); isolated from the general student network. |
+| Internal LAN | Administrative workstations for staff and faculty | High: Access restricted to university-owned devices with baseline security configurations. |
+| Guest Wi-Fi (BYOD) | Personal laptops and smartphones for students and visitors | Standard: Completely segmented from the core network; utilizes a Zero Trust model for every connection. |
+
+* Storage Architecture with ZFS
+
+To ensure data integrity and crash-consistency during the frequent power interruptions in Naga City, AIT will deploy OpenZFS as the primary filesystem for all storage servers.
+
+** ZFS Pool Configuration
+
+| Component | Specification |
+|-----------+---------------|
+| Pool Name | `tank_ait` (Primary Storage) |
+| RAID Level | RAID-Z2 (2-disk parity, similar to RAID6) |
+| Total Raw Capacity | 24 TB (8 x 4TB Enterprise HDDs) |
+| Usable Capacity | ~16 TB (after parity overhead) |
+| Cache (L2ARC) | 512 GB NVMe SSD (x2) |
+| Write Log (SLOG/ZIL) | 64 GB Optane SSD (x2, mirrored) |
+| Memory | 128 GB ECC RAM (minimum) |
+
+** ZFS Security Features
+
+| Feature | Benefit for AIT |
+|---------+-----------------|
+| Checksums (sha256) | Detects silent data corruption (bit rot) in student records |
+| Native AES-256-GCM | Data at rest encryption for FERPA/PII compliance |
+| Copy-on-Write (CoW) | No `fsck` after blackouts; crash-consistent by design |
+| Snapshots | Point-in-time recovery for user errors (15 min RTO) |
+
+** Why ZFS for AIT's Blackout-Prone Environment**
+
+Traditional filesystems (NTFS, ext4) risk data corruption when power is abruptly lost. ZFS's copy-on-write architecture ensures that after a blackout, the filesystem is **always consistent** i.e., no lengthy `fsck` or `chkdsk` required. Recovery from sudden power loss takes seconds, not hours, directly mitigating the high-priority environmental risk identified in the client scenario.
+
+* Redundant Power Integration
+
+To mitigate the high-priority risk of regional power grid instability in Naga City, redundant power infrastructure is embedded directly into the network topology.
+
+- **Uninterruptible Power Supplies (UPS):** All core switches, servers, and primary storage clusters will be connected to Type U (Basically Uninterruptible) UPS systems to prevent database corruption during the transition to backup power.
+- **Industrial Generator:** An automatic transfer switch (ATS) will activate a centralized campus generator to provide long-term power during extended blackouts, ensuring the continuity of the LMS and mission-critical academic systems.
+
+* Security Topology Map
+
+The following diagram illustrates the logical flow and placement of security controls.
+
+#+begin_src plantuml :file ../assets/securityTopology.png :exports results
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+
+actor "Internet" as Inet
+
+package "Boundary Defense" {
+    node "Internet Gateway" as GW
+    node "Next-Gen Firewall (NGFW)" as FW
+}
+
+package "DMZ (Public Services)" {
+    node "LMS (Canvas/Moodle)" as LMS
+    node "Web Server" as Web
+}
+
+package "Core Infrastructure" {
+    node "Core Switch" as Core
+    node "ZFS Storage Server (RAID-Z2)" as ZFS
+    node "Clustered Servers (HA)" as Srv
+    node "UPS (Type U)" as UPS
+    node "Campus Generator" as Gen
+}
+
+package "Segments" {
+    node "Secure VLAN (SIS/HRIS/FAS)" as SecV
+    node "Admin LAN (Staff/Faculty)" as AdmV
+    node "Guest/Student Wi-Fi (BYOD)" as BYOD
+}
+
+Inet -> GW
+GW -> FW
+FW -down-> Core
+
+' DMZ Connections
+FW .right.> LMS
+FW .right.> Web
+
+' Power Redundancy
+Gen -down-> UPS
+UPS -down-> Core
+UPS -down-> Srv
+UPS -down-> ZFS
+
+' Internal Segmentation
+Core -down-> SecV : Restricted Access
+Core -down-> AdmV
+Core -down-> BYOD : No Core Access
+
+' Storage Network
+Core -down-> ZFS : 10GbE Storage VLAN
+@enduml
+#+end_src
+
+#+RESULTS:
+[[file:../assets/securityTopology.png]]
+
+* Implementation Rationale
+
+This topology directly addresses AIT's specific environmental constraints. By placing the UPS and generator at the core, the university protects the Student Information System (SIS) from the corrupted database indices caused by "hard shutdowns" during Naga City's frequent blackouts. Furthermore, the total segmentation of BYOD devices ensures that student-owned hardware cannot serve as a bridge for ransomware to reach the Financial Accounting System (FAS). Finally, the ZFS filesystem provides crash-consistent storage and native encryption, ensuring data integrity even when power fails unexpectedly.

@@ -1,0 +1,49 @@
+#+TITLE: IT Development Plan with Embedded Security
+#+AUTHOR: Carmella Kaye Bordad, Jonel C. Ganalon
+#+OPTIONS: toc:t num:t
+
+* Project Context and Purpose
+#+INCLUDE: "./01_projectContext.org"
+
+* Scope and Executive Summary
+#+INCLUDE: "./02_scopeAndExecutiveSummary.org"
+
+* Company Overview
+#+INCLUDE: "./03_companyOverview.org"
+
+* Risk Assessment and Analysis
+#+INCLUDE: "./04_riskAssessmentAndAnalysis/riskLog.org"
+#+INCLUDE: "./04_riskAssessmentAndAnalysis/riskAnalysis.org"
+#+INCLUDE: "./04_riskAssessmentAndAnalysis/synthesisReport.org"
+
+* Departmental and Organizational Structure
+#+INCLUDE: "./05_departmentalStructure.org"
+
+* Network Plan and Security Topology
+#+INCLUDE: "./06_networkPlanAndTopology/topologyDescription.org"
+
+* General Security Policies
+** Access Control
+#+INCLUDE: "./07_generalSecurityPolicies/accessControlPolicy.org"
+** Internet Use
+#+INCLUDE: "./07_generalSecurityPolicies/internetUsePolicy.org"
+** Physical and IT Security
+#+INCLUDE: "./07_generalSecurityPolicies/physicalAndITSecurityPolicy.org"
+** Password and Email Standards
+#+INCLUDE: "./07_generalSecurityPolicies/passwordAndEmailStandards.org"
+
+* Procedures and Guidelines
+** Onboarding and Offboarding
+#+INCLUDE: "./08_proceduresAndGuidelines/onboardingOffboarding.org"
+** Asset Deletion
+#+INCLUDE: "./08_proceduresAndGuidelines/assetDeletion.org"
+** Disaster Recovery Plan
+#+INCLUDE: "./08_proceduresAndGuidelines/disasterRecoveryPlan.org"
+** Risk Awareness Training
+#+INCLUDE: "./08_proceduresAndGuidelines/riskAwarenessTraining.org"
+
+* Budget Plan
+#+INCLUDE: "./09_budgetPlan.org"
+
+* References and Appendix
+#+INCLUDE: "./10_referencesAndAppendix.org"

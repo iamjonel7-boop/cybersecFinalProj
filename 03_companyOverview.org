@@ -1,0 +1,36 @@
+* Institutional Profile
+The Asian Institute of Technology (AIT) is a medium-sized, non-sectarian private higher education institution. Established with the vision of becoming a modern, technology-centric hub for the Bicol region, AIT focuses on academic rigor and innovative leadership within the competitive landscape of Philippine private education.
+The university’s identity is anchored in its Latin motto, "Fides, Scientia, Progressus" (Faith, Knowledge, Progress), reflecting a commitment to foundational values, scientific inquiry, and forward-looking development. The institutional branding utilizes a primary palette of Deep Navy Blue, a secondary color of Vibrant Gold, and accents of White and Silver.
+
+* Academic Programs
+AIT’s initial academic portfolio for its first five years of operation comprises specialized degree programs designed to address regional labor market demands in technology, engineering, and health sciences.
+
+| Faculty Department | Degree Offerings |
+|--------------------+------------------|
+| Technology and Computing | BS Information Technology (BSIT), BS Computer Science (BSCS) |
+| Engineering | BS Architecture (BSArch), BS Civil Engineering (BSCE), BS Mechanical Engineering (BSME) |
+| Allied Health Sciences | BS Nursing (BSN), BS Medical Laboratory Science (BMLS) |
+| Business and Management | BS Business Administration (BSBA), BS Accountancy (BSA) |
+
+* Location and Environmental Context
+The AIT campus is situated on a parcel of land along the Almeda Highway in Barangay Concepcion Pequeña, Naga City. This location is strategically selected for its proximity to emerging commercial zones and high-density residential subdivisions, providing a stable pool of prospective students and staff.
+While the site is intentionally located in a non-flood-prone area of the city, the university must operate under the significant constraint of regional power grid instability. Unpredictable energy blackouts represent a high-priority environmental risk that necessitates the resilient IT infrastructure outlined in this plan.
+
+** TODO attach a map photo
+
+* Governance and Human Capital
+AIT utilizes a lean administrative structure to maintain operational agility during its growth phase.
+
+- Target Population: A phased enrollment target of 3,000 students is projected for Years 1–3, supported by a faculty and administrative staff of approximately 200 personnel.
+- Governance Hierarchy: Oversight is provided by a Board of Trustees, to whom the President reports directly.
+- IT Reporting Line: The IT unit currently reports to the Vice President for Administration and Finance (VP-A&F). As a senior security consideration, it is noted that this reporting structure may require close coordination to ensure academic security requirements are prioritized alongside financial and administrative interests.
+
+* Core Information Systems and Data
+The primary operational phase focuses on the deployment and securing of four mission-critical enterprise systems:
+
+- Student Information System (SIS): Management of enrollment, grading, and student records.
+- Learning Management System (LMS): Digital instruction and research delivery (e.g., Moodle or Canvas).
+- Human Resources Information System (HRIS): Personnel management and payroll.
+- Financial Accounting System (FAS): Institutional budgeting, tuition collection, and financial reporting.
+
+These systems house massive amounts of sensitive data, including Personally Identifiable Information (PII) and financial records, making their protection a central objective of the university's cybersecurity strategy.
