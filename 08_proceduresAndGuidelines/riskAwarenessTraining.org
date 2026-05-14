@@ -1,0 +1,23 @@
+* Risk Awareness Training
+** Training Requirements
+
+| Role | Initial Training | Annual Refresher | Specialized |
+|------|-----------------|------------------|-------------|
+| All students | 1-hour online module | 30-minute module | None |
+| Faculty | 2-hour workshop | 1-hour module | Research data handling |
+| IT Staff | 4-hour technical | 2-hour technical | Incident response |
+| Admin (SIS/FAS access) | 2-hour workshop | 1-hour module | FERPA/financial data |
+*** Required Topics
+- Phishing identification and reporting
+- Password hygiene and MFA
+- FERPA/data privacy for student records
+- Physical security (badge usage, tailgating prevention)
+- Incident reporting procedures
+*** Phishing Simulations
+- Quarterly simulated phishing emails to all users
+- Users who fail receive immediate remedial training
+- Repeat failures reported to department head or Student Affairs
+*** Compliance and Tracking
+- LMS tracks completion (students and employees)
+- HR tracks for faculty/staff performance reviews
+- Non-compliance = restricted system access

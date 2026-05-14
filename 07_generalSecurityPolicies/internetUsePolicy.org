@@ -1,0 +1,26 @@
+* Internet Use Policy
+** Purpose
+- Maintain academic productivity
+- Protect university network from threats
+- Ensure bandwidth for educational purposes
+** Scope
+- Applies to all students, faculty, staff, and guests
+- Covers all devices connected to AIT network (including BYOD)
+** Appropriate Use
+- Access to LMS, SIS, email, and research databases
+- Academic collaboration tools (Google Workspace, Zoom, etc.)
+- Department-approved cloud services
+** Inappropriate Use (Prohibited)
+- Accessing obscene, illegal, or violent content
+- Torrenting or peer-to-peer file sharing
+- Bypassing network security controls
+- Commercial activities unrelated to university business
+- Gaming during class hours (labs/classrooms only)
+** Student-Specific Rules
+- No streaming video during scheduled class times (except course material)
+- Bandwidth caps: 5GB/day for general browsing, unlimited for LMS
+- Personal hotspots permitted but at student's own cost
+** Enforcement
+- IT Department monitors via network traffic analysis
+- Violations logged and reported to Student Affairs or HR
+- Penalties: Written warning → bandwidth restriction → temporary suspension → referral

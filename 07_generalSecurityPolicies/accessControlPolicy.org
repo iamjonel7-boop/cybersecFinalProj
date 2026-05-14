@@ -8,3 +8,33 @@
 ** TODO expand into complete protocol spec
 
 
+** Student Records Privacy Policy (AIT-PRIV-001)
+*** Scope
+Applies to all student records in SIS, grades, transcripts, 
+disciplinary records, and financial aid information.
+
+*** Access Rules
+
+| Role | Access Level | Restrictions |
+|------|--------------|--------------|
+| Student | Own records only | Cannot view other students |
+| Faculty | Assigned class rosters and grades only | Cannot modify grades without approval |
+| Advisor | Assigned advisee records | Cannot access financial data |
+| Registrar | All student records | All actions logged and audited |
+| IT Staff | Backup and maintenance only | Cannot view content without approval |
+| Finance | Billing/payment records only | Cannot view grades or disciplinary |
+
+*** Directory Information (Public)
+- Name, program, year level, enrollment status, honors
+- Students may opt out via Registrar within 30 days
+
+*** Confidential Information (Restricted)
+- Grades, GPA, transcripts
+- Disciplinary records
+- Financial aid and billing details
+- Medical/clinical records (Nursing students)
+
+*** Breach Notification
+- Suspected breach reported to IT within 1 hour
+- Affected students notified within 72 hours
+- Report to appropriate regulatory bodies

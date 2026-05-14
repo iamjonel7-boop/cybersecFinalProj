@@ -1,1 +1,30 @@
-#+TITLE: uphysicalAndITSecurity Policy
+* Physical and IT Security
+** Physical Security Controls
+
+| Area | Control | Responsibility |
+|------|---------|----------------|
+| Server Room | Biometric lock + keycard + CCTV | IT Department |
+| Faculty Offices | Keycard access + visitor log | Security Office |
+| Computer Labs | Keycard access + sign-in sheet | Lab Manager |
+| Data Center | 24/7 CCTV + motion sensors + access log | IT Department |
+** IT Security Controls
+*** Network Security
+- Next-Generation Firewall at internet gateway
+- VLAN segmentation (per Section 6.3)
+- DMZ for public-facing LMS and web server
+*** Endpoint Security
+- Mandatory antivirus for all university-owned devices
+- BYOD minimum requirements: Updated OS + active antivirus
+- Automatic patch management for Windows/macOS
+*** Authentication
+- MFA required for SIS, FAS, HRIS access
+- Password policy: 8+ characters, changed every 90 days
+- No shared accounts
+*** Data Security
+- ZFS encryption for all stored student/financial data
+- TLS 1.3 for all web services
+- Database backups encrypted at rest and in transit
+*** Surveillance and Monitoring
+- CCTV coverage: Entrances, hallways, labs, server room
+- Retention: 30 days for general areas, 90 days for server room
+- Log aggregation: 1-year retention for security logs
