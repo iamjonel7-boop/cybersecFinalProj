@@ -1,0 +1,866 @@
+% Created 2026-05-21 Thu 10:00
+% Intended LaTeX compiler: pdflatex
+\documentclass[
+    11pt,
+    aspectratio=169,
+]{beamer}
+
+\usepackage{booktabs}
+\usepackage[style=authoryear, backend=bibtex]{biblatex}
+\addbibresource{bib.bib}
+
+%%% Customize Theme %%%%%%%%%%%%%%%%%%%%%%
+\usetheme{Madrid}
+
+% Ateneo de Naga University (AdNU) Color Scheme
+% Primary: AdNU Blue (#003366 or similar deep blue)
+% Secondary: AdNU Gold (#FFD700 or similar vibrant gold)
+% Accent: White / Light Gray
+
+\definecolor{adnuBlue}{RGB}{0,51,102}      % Deep navy blue - primary
+\definecolor{adnuGold}{RGB}{255,204,0}     % Vibrant gold - secondary
+\definecolor{adnuLightBlue}{RGB}{230,240,255} % Light blue for backgrounds
+\definecolor{adnuDarkBlue}{RGB}{0,35,70}   % Darker blue for contrast
+\definecolor{adnuGray}{RGB}{245,245,245}   % Light gray for alternate backgrounds
+
+% Structure color (bottom right hand corner elements)
+\setbeamercolor*{structure}{bg=adnuLightBlue,fg=adnuBlue}
+
+% Palette colors for headers and footers
+\setbeamercolor*{palette primary}{use=structure,fg=white,bg=adnuBlue}
+\setbeamercolor*{palette secondary}{use=structure,fg=adnuBlue,bg=adnuGold}
+\setbeamercolor*{palette tertiary}{use=structure,fg=white,bg=adnuDarkBlue}
+
+% Frame title color
+\setbeamercolor{frametitle}{bg=adnuBlue,fg=white}
+
+% Title page colors
+\setbeamercolor*{titlelike}{parent=palette primary}
+
+% Section in head/foot (miniframe at top and center footer)
+\setbeamercolor{section in head/foot}{fg=adnuGold, bg=adnuBlue}
+\setbeamercolor{subsection in head/foot}{fg=adnuGold, bg=adnuBlue}
+
+% Navigation symbols
+\setbeamercolor{navigation symbols}{fg=adnuGold}
+
+%%% Specific Colors for Lists and Items %%%
+\setbeamercolor{item projected}{bg=adnuGold,fg=adnuBlue}
+\setbeamertemplate{enumerate items}{\color{adnuBlue}\usebeamercolor[bg]{item projected}\raisebox{1.5pt}{\colorbox{bg}{\color{fg}\footnotesize\insertenumlabel}}}
+\setbeamertemplate{itemize items}{\color{adnuGold}$\bullet$}
+\setbeamertemplate{itemize subitem}{\color{adnuBlue}$\circ$}
+
+\setbeamercolor{button}{bg=adnuGold,fg=adnuBlue}
+
+%%% Edits ONLY the TOC slide %%%
+\setbeamercolor{section in toc}{fg=adnuBlue}
+\setbeamercolor{subsection in toc}{fg=adnuDarkBlue}
+
+%%% Block Colors %%%
+% Standard block
+\setbeamercolor{block title}{bg=adnuBlue, fg=white}
+\setbeamercolor{block body}{bg=adnuLightBlue, fg=adnuDarkBlue}
+
+% Example block (for positive outcomes)
+\setbeamercolor{block title example}{bg=adnuGold, fg=adnuBlue}
+\setbeamercolor{block body example}{bg=adnuGray, fg=adnuDarkBlue}
+
+% Alert block (for risks/warnings)
+\setbeamercolor{block title alerted}{bg=adnuDarkBlue, fg=adnuGold}
+\setbeamercolor{block body alerted}{bg=adnuBlue!10, fg=adnuDarkBlue}
+
+%---------------------------------------------------------
+%	SELECT FONT THEME & FONTS
+%---------------------------------------------------------
+\usefonttheme{default}
+\usepackage{palatino}
+\usepackage[default]{opensans}
+\useinnertheme{circles}
+
+%---------------------------------------------------------
+%	SELECT OUTER THEME
+%---------------------------------------------------------
+\useoutertheme{miniframes}
+
+%---------------------------------------------------------
+%	PRESENTATION INFORMATION
+%---------------------------------------------------------
+
+\title[AIT IT Security Plan]{IT Development Plan with Embedded Security}
+\subtitle{Asian Institute of Technology (AIT) \\ Naga City}
+\author[Bordado \& Ganalon]{Author: Bordado \& Ganalon}
+
+\institute[]{Asian Institute of Technology \\ \smallskip \textit{ait@naga.edu.ph}}
+\date{\today}
+
+% Remove logo if no image available - or keep commented
+%\logo{\includegraphics[width=2.0cm]{ait-logo.png}}
+
+%---------------------------------------------------------
+%---------------------------------------------------------
+%---------------------------------------------------------
+\begin{document}
+
+%---------------------------------------------------------
+%	TITLE SLIDE
+%---------------------------------------------------------
+\section{}
+\begin{frame}
+	\titlepage
+\end{frame}
+
+%---------------------------------------------------------
+%	TABLE OF CONTENTS SLIDE
+%---------------------------------------------------------
+\begin{frame}
+	\frametitle{Presentation Outline}
+	\tableofcontents
+\end{frame}
+
+%---------------------------------------------------------
+%	SECTION 1: PROJECT CONTEXT
+%---------------------------------------------------------
+\section{Project Context \& Purpose}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Institutional Overview}
+	
+	\begin{block}{Asian Institute of Technology (AIT)}
+		\begin{itemize}
+			\item Newly established private higher education institution in Naga City
+			\item Motto: \textbf{\textit{"Fides, Scientia, Progressus"}} (Faith, Knowledge, Progress)
+			\item Focus areas: Technology, Business, and Allied Health Sciences
+			\item Target: 3,000 students, 200 faculty/staff over 5 years
+		\end{itemize}
+	\end{block}
+	
+	\begin{alertblock}{Primary Challenge}
+		Building a modern, technology-focused institution requires a \textbf{resilient digital infrastructure} where security is foundational, not an afterthought.
+	\end{alertblock}
+	
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{High-Priority Risk Landscape}
+	
+	\begin{itemize}
+		\item \textbf{Environmental Risk:} Regional power grid instability in Naga City
+		\begin{itemize}
+			\item Frequent blackouts threaten server uptime and data integrity
+		\end{itemize}
+	\end{itemize}
+	\vspace{0.3cm}
+	\begin{itemize}
+		\item \textbf{Operational Risk:} Data breaches of sensitive records
+		\begin{itemize}
+			\item Student PII, financial data, medical records
+		\end{itemize}
+	\end{itemize}
+	\vspace{0.3cm}
+	\begin{itemize}
+		\item \textbf{User Risk:} Bring Your Own Device (BYOD) environment
+		\begin{itemize}
+			\item 3,000+ personal devices connecting to the network
+		\end{itemize}
+	\end{itemize}
+	
+	\begin{exampleblock}{Strategic Response}
+		Embed security from initial design phase using \textbf{NIST-aligned framework} and \textbf{Zero Trust Architecture}.
+	\end{exampleblock}
+	
+\end{frame}
+
+%------------------------------------------------
+\section{Scope \& Executive Summary}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Scope of the Plan}
+	
+	\begin{block}{Covered Systems}
+		\begin{enumerate}
+			\item Student Information System (SIS)
+			\item Learning Management System (LMS)
+			\item Human Resource Information System (HRIS)
+			\item Financial Accounting System (FAS)
+		\end{enumerate}
+	\end{block}
+	
+	\begin{block}{Stakeholders}
+		All university stakeholders: students, faculty, administrative staff, and third-party vendors.
+	\end{block}
+	
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Three High-Priority Pillars}
+	
+	\begin{columns}[t]
+		\begin{column}{0.30\textwidth}
+			\begin{block}{Environmental Resiliency}
+				\centering
+				\textbf{Disaster Recovery}
+				\vspace{0.2cm}
+				\begin{itemize}
+					\item High-availability clustering
+					\item UPS + industrial generators
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.30\textwidth}
+			\begin{block}{Operational Integrity}
+				\centering
+				\textbf{Data Protection}
+				\vspace{0.2cm}
+				\begin{itemize}
+					\item NIST-aligned framework
+					\item Mandatory MFA
+					\item Network segmentation
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.30\textwidth}
+			\begin{block}{Secure User Ecosystem}
+				\centering
+				\textbf{BYOD Security}
+				\vspace{0.2cm}
+				\begin{itemize}
+					\item Zero Trust Architecture
+					\item Endpoint security standards
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
+	
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Budget Overview}
+	
+	\begin{table}[H]
+	\centering
+	\begin{tabular}{|p{0.25\linewidth}|p{0.25\linewidth}|p{0.35\linewidth}|}
+		\hline
+		\textbf{Expenditure \n Type} & \textbf{Budget Range (PHP)} & \textbf{Key Components} \\
+		\hline
+		Capital Expenditure \n (CAPEX) & \textbf{15M - 25M} & Servers, high-availability hardware, generators, UPS, core network equipment \\
+		\hline
+		Annual Operating \n Expenditure (OPEX) & \textbf{3M - 5M} & Personnel salaries, software licenses, security audits, infrastructure maintenance \\
+		\hline
+	\end{tabular}
+	\end{table}
+	
+	\begin{exampleblock}{Total CAPEX}
+		\textbf{PHP 23,800,000} | Annual OPEX: \textbf{PHP 4,810,000}
+	\end{exampleblock}
+	
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Implementation Roadmap}
+	
+	\begin{table}[H]
+	\centering
+	\begin{tabular}{|p{0.20\linewidth}|p{0.18\linewidth}|p{0.55\linewidth}|}
+		\hline
+		\textbf{Phase} & \textbf{Timeline} & \textbf{Primary Objectives} \\
+		\hline
+		Phase I: \n Foundation & Year 0-1 & Core network topology, power redundancy, \n SIS \& LMS deployment \\
+		\hline
+		Phase II: \n Layering & Year 1-2 & MFA implementation, BYOD onboarding, \n risk awareness training \\
+		\hline
+		Phase III: \n Optimization & Year 3-5 & Scale to 3,000 students, advanced segmentation, DR testing \\
+		\hline
+	\end{tabular}
+	\end{table}
+	
+	\begin{center}
+		\emph{Security is embedded at every phase, not added at the end.}
+	\end{center}
+	
+\end{frame}
+
+%------------------------------------------------
+\section{Company \& Risk Overview}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Institutional Profile}
+	
+	\begin{columns}[t]
+		\begin{column}{0.3\textwidth}
+			\begin{block}{Academic Programs}
+				\begin{itemize}
+					\item BS Info Tech
+					\item BS Comp Sci
+					\item BS Arch
+					\item BS Civ Eng
+					\item BS Mech Eng
+					\item BS Nursing
+					\item BS Med Lab Sci
+					\item BS Bus Ad
+					\item BS Acc
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Location Context}
+				\textbf{Almeda Highway, Barangay Concepcion Pequeña, Naga City}
+				\vspace{0.3cm}
+				\begin{alertblock}{Critical Constraint}
+					Regional power grid instability - frequent unpredictable blackouts
+				\end{alertblock}
+			\end{block}
+		\end{column}
+	\end{columns}
+	
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Critical Risk Register}
+	
+	\begin{table}[H]
+	\small
+	\begin{tabular}{|p{0.10\linewidth}|p{0.45\linewidth}|p{0.38\linewidth}|}
+		\hline
+		\textbf{Risk ID} & \textbf{Description} & \textbf{Mitigation Strategy} \\
+		\hline
+		RISK-01 & Regional power grid instability & High-availability clustering, \n UPS + generators \\
+		\hline
+		RISK-02 & Unauthorized data disclosure (PII breach) & NIST-aligned access controls, \n MFA, segmentation \\
+		\hline
+		RISK-03 & Insecure BYOD ecosystem & Zero Trust Architecture, \n NAC endpoint checks \\
+		\hline
+		RISK-04 & Governance reporting friction & Cross-functional cybersecurity committee \\
+		\hline
+		RISK-05 & Third-party/SaaS service failure & TPSRM protocols, HECVAT vetting, strict SLAs \\
+		\hline
+		RISK-06 & Silent data corruption (bit rot) & ZFS with checksum verification \\
+		\hline
+	\end{tabular}
+	\end{table}
+	
+\end{frame}
+
+%------------------------------------------------
+\section{Organizational Structure}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Current vs. Recommended Governance}
+	
+	\begin{columns}[t]
+		\begin{column}{0.4\textwidth}
+			\begin{alertblock}{Current Structure (Friction)}
+				IT reports to \textbf{VP for Administration and Finance}
+				\vspace{0.2cm}
+				\begin{itemize}
+					\item Security viewed as cost center
+					\item Academic needs deprioritized
+					\item Budget-driven decisions override security
+				\end{itemize}
+			\end{alertblock}
+		\end{column}
+		\begin{column}{0.4\textwidth}
+			\begin{exampleblock}{Recommended Structure}
+				IT reports directly to \textbf{President} or with dotted-line to Academic VP
+				\vspace{0.2cm}
+				\begin{itemize}
+					\item Risk-informed decisions
+					\item Academic alignment
+					\item Security as mission-essential
+				\end{itemize}
+			\end{exampleblock}
+		\end{column}
+	\end{columns}
+	
+	\begin{block}{Key Roles}
+		IT Director | Network Administrator | Security Analyst | Help Desk / User Support
+	\end{block}
+	
+\end{frame}
+
+%------------------------------------------------
+\section{Network Security Topology}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Three-Tier Network Architecture}
+	
+	\begin{columns}[t]
+		\begin{column}{0.43\textwidth}
+		  \begin{block}{Layered Design}
+                    \tiny
+		    \begin{enumerate}
+		    \item \textbf{Core Layer:} High-speed backbone, redundant switches
+		    \item \textbf{Distribution Layer:} Policy enforcement, routing between VLANs
+		    \item \textbf{Access Layer:} Connectivity for end devices
+		    \end{enumerate}
+		  \end{block}
+                  \begin{block}{Boundary Defense}
+                    \tiny
+	            \begin{itemize}
+	            \item Next-Generation Firewall at internet gateway
+	            \item DMZ for public-facing LMS and web server
+	            \end{itemize}
+	          \end{block}
+		\end{column}
+		\begin{column}{0.55\textwidth}
+		  \begin{table}[H]
+                    \small
+			\begin{tabular}{|p{0.34\linewidth}|p{0.58\linewidth}|}
+				\hline
+				\textbf{Segment} & \textbf{Security Level} \\
+				\hline
+				Secure VLAN (SIS, HRIS, FAS) & Maximum: MFA required, isolated \\
+				\hline
+				Internal LAN (Admin workstations) & High: University-owned devices only \\
+				\hline
+				Guest Wi-Fi (BYOD) & Standard: Zero Trust, completely segmented \\
+				\hline
+			\end{tabular}
+			\end{table}
+			
+			\begin{alertblock}{Network Access Control (NAC)}
+                          \tiny
+				Posture checks: OS version, antivirus status, malware detection. Failed devices, remediation VLAN.
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{ZFS Storage: Data Integrity for Blackout-Prone Environment}
+	
+	\begin{columns}[t]
+		\begin{column}{0.4\textwidth}
+			\begin{block}{ZFS Pool Configuration}
+				\begin{itemize}
+					\item \textbf{RAID-Z2} (2-disk parity)
+					\item 24 TB raw (8 x 4TB Enterprise HDDs)
+					\item \textasciitilde16 TB usable
+					\item 512 GB NVMe L2ARC cache
+					\item 128 GB ECC RAM
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.4\textwidth}
+			\begin{exampleblock}{Why ZFS for AIT?}
+				\begin{itemize}
+					\item \textbf{Checksums (sha256):} Detects silent bit rot
+					\item \textbf{Copy-on-Write:} No fsck after blackouts
+					\item \textbf{Native AES-256-GCM:} Data at rest encryption
+					\item \textbf{Snapshots:} 15-minute RPO recovery
+				\end{itemize}
+			\end{exampleblock}
+		\end{column}
+	\end{columns}
+	
+	\begin{center}
+		\emph{"After a blackout, recovery takes seconds, not hours."}
+	\end{center}
+	
+\end{frame}
+
+%------------------------------------------------
+\section{Security Policies}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Access Control \& Data Classification}
+	
+	\begin{columns}[t]
+		\begin{column}{0.4\textwidth}
+			\begin{block}{Access Control (AIT-ACP-001)}
+				\begin{itemize}
+					\item Formal RBAC framework
+					\item Principle of least privilege
+					\item \textbf{Mandatory MFA} for SIS, LMS, HRIS, FAS
+					\item Quarterly access reviews
+					\item Same-day revocation upon termination
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.4\textwidth}
+			\begin{table}[H]
+			\small
+			\begin{tabular}{|p{0.3\linewidth}|p{0.64\linewidth}|}
+				\hline
+				\textbf{Tier} & \textbf{Examples} \\
+				\hline
+				Public & Program listings, announcements \\
+				\hline
+				Internal & Memos, staff schedules \\
+				\hline
+				Confidential & Payroll records, contracts \\
+				\hline
+				Restricted & Student PII, medical records, financial data \\
+				\hline
+			\end{tabular}
+			\end{table}
+		\end{column}
+	\end{columns}
+	
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Student Records Privacy (AIT-PRIV-001)}
+	
+	\begin{block}{Regulatory Basis}
+		Data Privacy Act of 2012 (Republic Act No. 10173) - National Privacy Commission (NPC)
+	\end{block}
+	
+	\begin{table}[H]
+	\small
+	\begin{tabular}{|l|p{0.35\linewidth}|p{0.45\linewidth}|}
+		\hline
+		\textbf{Role} & \textbf{Access Level} & \textbf{Restrictions} \\
+		\hline
+		Student & Own records only & Cannot view other students \\
+		\hline
+		Faculty & Assigned class rosters \& grades & Cannot modify grades without approval \\
+		\hline
+		Registrar & All student records & All actions logged and audited \\
+		\hline
+		IT Staff & Backup \& maintenance only & Cannot view content without approval \\
+		\hline
+		Finance & Billing/payment records only & Cannot view grades or disciplinary \\
+		\hline
+	\end{tabular}
+	\end{table}
+	
+	\begin{alertblock}{Breach Notification}
+		Suspected IT breach within 1 hour | Students notified within 72 hours
+	\end{alertblock}
+	
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Generative AI Tools Policy (AIT-AI-001)}
+	
+	\begin{columns}[t]
+		\begin{column}{0.45\textwidth}
+			\begin{exampleblock}{Permitted Use}
+				\begin{itemize}
+					\item Faculty: curriculum development, research assistance (no Restricted data)
+					\item Students: learning support where permitted (must declare use)
+					\item IT Staff: internal tooling (no production credentials)
+				\end{itemize}
+			\end{exampleblock}
+		\end{column}
+		\begin{column}{0.45\textwidth}
+			\begin{alertblock}{Prohibited Use}
+				\begin{itemize}
+					\item Submitting Tier 3/4 data to external AI platforms
+					\item Impersonating university communications
+					\item Bypassing security controls
+				\end{itemize}
+			\end{alertblock}
+                        \begin{block}{Enforcement}
+		          Violations involving data privacy breaches escalate to IT Director and NPC under RA 10173.
+	                \end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+%------------------------------------------------
+\section{Procedures \& Guidelines}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Onboarding \& Offboarding}
+	
+	\begin{columns}[t]
+		\begin{column}{0.4\textwidth}
+			\begin{block}{Onboarding Procedure}
+				\begin{enumerate}
+					\item HR submits New Hire Notification
+					\item Account provisioning within 24 hours
+					\item \textbf{Mandatory MFA enrollment}
+					\item Complete "AIT Security Fundamentals" training
+					\item Final authorization by IT Director
+				\end{enumerate}
+			\end{block}
+		\end{column}
+		\begin{column}{0.4\textwidth}
+			\begin{alertblock}{Offboarding Procedure}
+				\begin{enumerate}
+					\item HR notifies IT on final day
+					\item \textbf{Account disabled within 2 hours}
+					\item Email forwarding for 30 days (supervisor)
+					\item Physical asset retrieval
+					\item Final audit \& Revocation Report
+				\end{enumerate}
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+	
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Asset Deletion Standards}
+	
+	\begin{block}{Sanitization Methods by Media Type}
+		\begin{itemize}
+			\item \textbf{HDDs:} DoD 5220.22-M multi-pass wipe
+			\item \textbf{SSDs:} Cryptographic Erase (CE) - renders data instantly unreadable
+			\item \textbf{Inoperable Media:} Industrial HDD shredding
+		\end{itemize}
+	\end{block}
+	
+	\begin{exampleblock}{Certificate of Destruction}
+		Each decommissioned asset generates a certificate including: asset ID, serial number, sanitization method, technician signature. Retained for \textbf{3+ years}.
+	\end{exampleblock}
+	
+	\begin{block}{Responsible Parties}
+		IT Unit (technical sanitization) | Department Managers (no Shadow IT) | Security Analyst (verification \& archiving)
+	\end{block}
+	
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Disaster Recovery: Power Restoration}
+	
+	\begin{table}[H]
+	  \centering
+          \small
+	\begin{tabular}{|p{0.35\linewidth}|p{0.20\linewidth}|p{0.35\linewidth}|}
+		\hline
+		\textbf{Objective} & \textbf{Target} & \textbf{Definition} \\
+		\hline
+		Recovery Time Objective (RTO) & \textbf{4 Hours} & Max downtime before restoration \\
+		\hline
+		Recovery Point Objective (RPO) & \textbf{15 Minutes} & Max acceptable data loss \\
+		\hline
+	\end{tabular}
+	\end{table}
+	
+	\begin{columns}[t]
+		\begin{column}{0.45\textwidth}
+		  \begin{block}{Response Sequence}
+				\begin{enumerate}
+					\item UPS activation (immediate)
+					\item Generator start (30 seconds)
+					\item System stabilization (5 minutes)
+					\item Cloud failover (if outage > 8 hours)
+					\item Integrity check on restoration
+				\end{enumerate}
+			\end{block}
+		\end{column}
+		\begin{column}{0.45\textwidth}
+			\begin{block}{Cloud DR Site}
+				\textbf{Philippines/Singapore region} (AWS/Azure/DICT-accredited)
+				\begin{itemize}
+					\item ISO/IEC 27001 certified
+					\item 99.9\% uptime SLA
+					\item Warm standby replicas
+					\item \textbf{PHP 540,000/year} OPEX
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
+	
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Risk Awareness Training Requirements}
+	
+	\begin{table}[H]
+	\small
+	\begin{tabular}{|l|p{0.25\linewidth}|p{0.25\linewidth}|}
+		\hline
+		\textbf{Role} & \textbf{Initial Training} & \textbf{Annual Refresher} \\
+		\hline
+		All students & 1-hour online module & 30-minute module \\
+		\hline
+		Faculty & 2-hour workshop & 1-hour module \\
+		\hline
+		IT Staff & 4-hour technical & 2-hour technical \\
+		\hline
+		Admin (SIS/FAS access) & 2-hour workshop & 1-hour module \\
+		\hline
+	\end{tabular}
+	\end{table}
+	
+	\begin{block}{Required Topics}
+		\begin{itemize}
+			\item Phishing identification and reporting
+			\item Password hygiene and MFA
+			\item Data Privacy Act of 2012 (RA 10173)
+			\item Physical security (badge usage, tailgating)
+			\item Incident reporting procedures
+		\end{itemize}
+	\end{block}
+	
+	\begin{exampleblock}{Phishing Simulations}
+		Quarterly simulated emails | Failures → immediate remedial training | Repeat failures → reported to department head
+	\end{exampleblock}
+	
+\end{frame}
+
+%------------------------------------------------
+\section{Budget \& Conclusion}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{CAPEX: Core Infrastructure}
+	
+	\begin{table}[H]
+	\small
+	\begin{tabular}{|p{0.35\linewidth}|p{0.15\linewidth}|p{0.10\linewidth}|p{0.15\linewidth}|}
+		\hline
+		\textbf{Item} & \textbf{Unit Cost (PHP)} & \textbf{Qty} & \textbf{Total (PHP)} \\
+		\hline
+		Industrial campus generator & 2,500,000 & 1 & 2,500,000 \\
+		Online UPS (Type U) & 650,000 & 2 & 1,300,000 \\
+		Next-gen firewalls & 1,750,000 & 2 & 3,500,000 \\
+		Core layer-3 switches & 400,000 & 2 & 800,000 \\
+		Access layer switches & 100,000 & 10 & 1,000,000 \\
+		High-availability servers & 100,000 & 10 & 1,000,000 \\
+		Backup SAN & 1,800,000 & 1 & 1,800,000 \\
+		Administrative workstations & 35,000 & 200 & 7,000,000 \\
+		SIS implementation & 2,000,000 & 1 & 2,000,000 \\
+		LMS environment setup & 1,200,000 & 1 & 1,200,000 \\
+		\hline
+		\multicolumn{3}{|r|}{\textbf{Total CAPEX}} & \textbf{23,800,000} \\
+		\hline
+	\end{tabular}
+	\end{table}
+	
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Annual OPEX: Licensing \& Operations}
+	
+	\begin{table}[H]
+	\small
+	\begin{tabular}{|p{0.40\linewidth}|p{0.15\linewidth}|p{0.10\linewidth}|p{0.15\linewidth}|}
+		\hline
+		\textbf{Item} & \textbf{Unit Cost (PHP)} & \textbf{Qty} & \textbf{Annual Total (PHP)} \\
+		\hline
+		LMS SaaS Subscription & 500,000 & 1 & 500,000 \\
+		SIS Annual maintenance & 400,000 & 1 & 400,000 \\
+		Endpoint antivirus/EDR & 1,200 & 350 & 420,000 \\
+		Cloud backup \& DR service & 45,000 & 12 & 540,000 \\
+		MFA solution subscription & 1,500 & 200 & 300,000 \\
+		Faculty/staff training & 1,500 & 200 & 300,000 \\
+		Student security onboarding & 50 & 3,000 & 150,000 \\
+		Personnel compensation & 2,200,000 & 1 & 2,200,000 \\
+		\hline
+		\multicolumn{3}{|r|}{\textbf{Total OPEX}} & \textbf{4,810,000} \\
+		\hline
+	\end{tabular}
+	\end{table}
+	
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+	\frametitle{Strategic Rationale \& Conclusion}
+	
+	\begin{block}{Key Takeaways}
+		\begin{itemize}
+			\item Security is \textbf{embedded} not added - foundational to AIT's "modern, technology-focused" brand
+			\item \textbf{Power resiliency} is non-negotiable - generator + UPS + ZFS for Naga City's blackout-prone environment
+			\item \textbf{Zero Trust} for BYOD - 3,000+ personal devices require strict segmentation
+			\item \textbf{RA 10173 compliance} - student PII and financial data protected by design
+		\end{itemize}
+	\end{block}
+	
+	\begin{exampleblock}{Investment Summary}
+		CAPEX: \textbf{PHP 23.8M} | Annual OPEX: \textbf{PHP 4.81M} (within PHP 5M limit)
+	\end{exampleblock}
+	
+\end{frame}
+
+%---------------------------------------------------------
+%	CLOSING SLIDE
+%---------------------------------------------------------
+\appendix
+\setbeamertemplate{headline}{}
+\addtobeamertemplate{frametitle}{\vspace*{-\headheight}}{}
+
+\begin{frame}[noframenumbering]
+	\begin{center}
+		{\LARGE Questions?}
+		\vspace{1cm}
+		
+		Asian Institute of Technology \\
+		Naga City, Philippines \\
+		\textit{ait@naga.edu.ph}
+	\end{center}
+\end{frame}
+
+%---------------------------------------------------------
+%	REFERENCES (if any)
+%---------------------------------------------------------
+\begin{frame}[noframenumbering, allowframebreaks]
+	\frametitle{References}
+	\begin{thebibliography}{9}
+		\bibitem{npc} National Privacy Commission. (2012). \textit{Data Privacy Act of 2012 (Republic Act No. 10173)}.
+		\bibitem{nist} National Institute of Standards and Technology. (2020). \textit{NIST SP 800-63B: Digital Identity Guidelines}.
+		\bibitem{openzfs} OpenZFS. (2024). \textit{OpenZFS Documentation - Data Integrity and Encryption Features}.
+	\end{thebibliography}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}[noframenumbering]
+\label{RiskDetail}
+	\frametitle{Appendix: Detailed Risk Analysis}
+	
+	\begin{block}{RISK-01: Power Grid Instability}
+		\small Mitigation assumes seamless failover. Failure leads to corrupted SIS indices, irreparable research data loss, and instructional cessation.
+	\end{block}
+	
+	\begin{block}{RISK-02: Unauthorized Data Disclosure}
+		\small A single high-profile breach of 3,000 students causes permanent reputational ruin. Failure leads to NPC penalties and dark web sale of PII.
+	\end{block}
+	
+	\begin{block}{RISK-03: Insecure BYOD}
+		\small 3,000 devices = exponential attack surface. A compromised laptop bridges ransomware to FAS → payroll and tuition locked indefinitely.
+	\end{block}
+	
+	\hyperlink{TestStat}{\beamerreturnbutton{Return to main}}
+	
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}[noframenumbering]
+\label{PolicyDetail}
+	\frametitle{Appendix: Password Standards Detail}
+	
+	\begin{block}{AIT-PASS-001 Requirements}
+		\begin{itemize}
+			\item Minimum length: \textbf{15 characters} (20 for admin accounts)
+			\item Passphrases strongly encouraged
+			\item Screened against known breach lists (Have I Been Pwned API)
+			\item No dictionary words, proper names, or personal info
+			\item No reuse of previous 5 passwords
+		\end{itemize}
+	\end{block}
+	
+	\begin{block}{Rotation (NIST-aligned)}
+		\begin{itemize}
+			\item No fixed calendar schedule
+			\item Change immediately upon: suspected compromise, system incident, role change
+			\item Admin accounts: 180-day maximum rotation (institutional governance)
+		\end{itemize}
+	\end{block}
+	
+	\hyperlink{TestStat}{\beamerreturnbutton{Return to main}}
+	
+\end{frame}
+
+\end{document}
